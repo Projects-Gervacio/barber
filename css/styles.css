@@ -398,29 +398,32 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
 /* ---------- Team ---------- */
 .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 360px)); justify-content: center; gap: 24px; }
 .member {
+  display: flex;
+  flex-direction: column;
   text-align: center;
-  padding: 44px 32px 36px;
   background: var(--surface);
   border: 1px solid var(--line);
+  overflow: hidden;
   transition: border-color .35s, transform .35s var(--ease);
 }
 .member:hover { border-color: rgba(201, 197, 190, .45); transform: translateY(-4px); }
-.member__avatar {
-  display: grid;
-  place-items: center;
-  width: 108px;
-  height: 108px;
-  margin: 0 auto 24px;
-  border-radius: 50%;
-  border: 1px solid var(--accent);
-  outline: 1px solid rgba(201, 197, 190, .3);
-  outline-offset: 6px;
-  background: radial-gradient(circle at 30% 25%, #2a2520, #141414 70%);
-  font-family: var(--font-display);
-  font-size: 2.2rem;
-  letter-spacing: .06em;
-  color: var(--accent);
+.member__photo { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg); }
+.member__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--surface) 0%, transparent 35%);
+  pointer-events: none;
 }
+.member__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(.35) brightness(.92);
+  transition: transform .9s var(--ease), filter .6s;
+}
+.member:hover .member__photo img { transform: scale(1.05); filter: grayscale(0) brightness(1); }
+.member__body { position: relative; padding: 4px 28px 32px; margin-top: -28px; }
 .member h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.45rem; letter-spacing: .06em; text-transform: uppercase; }
 .member__role { color: var(--accent); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; margin: 4px 0 14px; }
 .member__bio { color: var(--muted); font-size: .92rem; }
